@@ -16,8 +16,10 @@ import {
 } from "react-icons/hi";
 import Corolla from "../assets/corola.png"
 import BMW from "../assets/BMW.png"
+import KiaSonet from "../assets/KiaSonet.png"
 const IMG_A = Corolla;
 const IMG_B = BMW;
+const IMG_C = KiaSonet;
 
 const stats = [
   { value: 10, suffix: "+", label: "Years On Set", icon: HiClock },
@@ -139,11 +141,11 @@ const About = ({ videoSrc }) => {
   const galleryX = useTransform(galleryProgress, [0, 1], ["4%", "-72%"]);
 
   const gallery = [
-    { src: IMG_A, tag: "00:00:04:12", caption: "Golden hour departure" },
-    { src: IMG_B, tag: "00:00:09:07", caption: "Detail — grille close-up" },
-    { src: IMG_A, tag: "00:00:14:21", caption: "Open highway, dusk" },
-    { src: IMG_B, tag: "00:00:19:03", caption: "City lights, low angle" },
-    { src: IMG_A, tag: "00:00:24:15", caption: "The long drive home" },
+    { src: IMG_A, tag: "00:00:04:12", caption: "Corolla" },
+    { src: IMG_B, tag: "00:00:09:07", caption: "BMW" },
+    { src: IMG_C, tag: "00:00:14:21", caption: "Kia Sonet" },
+    { src: IMG_B, tag: "00:00:19:03", caption: "BMW" },
+    { src: IMG_A, tag: "00:00:24:15", caption: "Corolla" },
   ];
 
   const statsRef = useRef(null);
@@ -246,14 +248,14 @@ const About = ({ videoSrc }) => {
       {/* ============ IRIS / APERTURE WIPE ============ */}
       <div ref={irisRef} className="relative h-[160vh]">
         <div className="sticky top-0 h-screen overflow-hidden">
-          <GradedFrame src={IMG_B} className="opacity-90" />
+          <GradedFrame src={IMG_C} className="opacity-90" />
           <motion.div
             style={{ clipPath: irisClip }}
             className="absolute inset-0 bg-[#040606]"
           />
           <div className="relative z-10 flex h-full items-center justify-center">
             <span className="cf-mono text-[11px] tracking-[0.5em] text-[#f4ecdd]/40">
-              APERTURE OPENING
+              DRIVE YOUR JOURNEY WITH EAZY RIDE
             </span>
           </div>
         </div>
@@ -274,7 +276,7 @@ const About = ({ videoSrc }) => {
 
         <div className="relative z-10 -mt-[100vh] flex min-h-screen items-center px-6 sm:px-12">
           <div className="max-w-xl">
-            <SceneTag n="02" title="PHILOSOPHY" />
+            {/* <SceneTag n="02" title="PHILOSOPHY" /> */}
             <h2 className="cf-serif mt-8 text-5xl font-light leading-tight sm:text-6xl md:text-7xl">
               We don't hand
               <br />
@@ -312,7 +314,7 @@ const About = ({ videoSrc }) => {
       >
         <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
           <div className="px-6 sm:px-12">
-            <SceneTag n="03" title="FRAMES FROM THE ROAD" />
+            {/* <SceneTag n="03" title="FRAMES FROM THE ROAD" /> */}
           </div>
 
           <motion.div style={{ x: galleryX }} className="mt-10 flex gap-6 pl-6 sm:pl-12">
@@ -323,9 +325,9 @@ const About = ({ videoSrc }) => {
               >
                 <GradedFrame src={frame.src} style={{ objectPosition: i % 2 ? "right" : "left" }} />
                 <div className="absolute bottom-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-3">
-                  <span className="cf-mono text-[10px] tracking-[0.2em] text-[#f4ecdd]/70">
+                  {/* <span className="cf-mono text-[10px] tracking-[0.2em] text-[#f4ecdd]/70">
                     {frame.tag}
-                  </span>
+                  </span> */}
                   <span className="cf-mono text-[10px] tracking-[0.2em] text-[#ff8c42]">
                     {String(i + 1).padStart(2, "0")}/{gallery.length}
                   </span>
